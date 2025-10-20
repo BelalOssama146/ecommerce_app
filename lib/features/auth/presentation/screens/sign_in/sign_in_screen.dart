@@ -42,8 +42,12 @@ class _SignInScreenState extends State<SignInScreen> {
             final String? token = successState.data.token;
             if(token != null && token.isNotEmpty){
              await SharedPreferencesUtils.saveData(key: "token", value: token);
-             showMessage(context,title: "Success",posButtonTitle: "ok",body: "Successfully Login",);
-             Navigator.pushNamed(context, Routes.mainLayout);
+             showMessage(context,title: "Success",posButtonTitle: "Ok",body: "Successfully Login",
+               posButtonClick: (){
+                 Navigator.pushNamed(context, Routes.mainLayout);
+
+               }
+             );
 
             }
           }

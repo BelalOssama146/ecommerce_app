@@ -32,21 +32,21 @@ Future<void> showMessage(BuildContext context,
 }){
   return showDialog(
       context: context,
-      builder: (_){
+      builder: (dialogContext){
         return AlertDialog(
           title: title != null? Text(title): null,
           content: body != null? Text(body): null,
           actions: [
             if(posButtonTitle!= null)
               TextButton(onPressed: (){
-                posButtonClick;
-                hideDialog(context);
+                Navigator.pop(dialogContext);
+                posButtonClick?.call();
               },
                 child: Text(posButtonTitle),),
             if(negButtonTitle != null)
               TextButton(onPressed: (){
-                negButtonClick;
-                hideDialog(context);
+                Navigator.pop(dialogContext);
+                negButtonClick?.call();
               }, child: Text(negButtonTitle)),
           ],
         );

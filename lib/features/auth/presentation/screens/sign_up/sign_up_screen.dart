@@ -36,9 +36,10 @@ class _SignUpState extends State<SignUp> {
           }else if(state.registerState is BaseSuccessState){
             hideDialog(context);
             showMessage(context,body: "Register Successfully", title: "Success",
-                posButtonTitle: "Ok");
-            Navigator.pushReplacementNamed(context, Routes.signIn);
-
+                posButtonTitle: "Ok",posButtonClick: (){
+                  Navigator.pushReplacementNamed(context, Routes.signIn);
+                }
+            );
           }else if(state.registerState is BaseErrorState){
             hideDialog(context);
             String errorMessage = (state.registerState as BaseErrorState).errorMessage;
