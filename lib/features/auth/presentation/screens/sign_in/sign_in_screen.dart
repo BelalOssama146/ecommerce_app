@@ -4,9 +4,11 @@ import 'package:ecommerce_app/core/resources/app_style.dart';
 import 'package:ecommerce_app/core/resources/routes.dart';
 import 'package:ecommerce_app/core/utils/base_api_state.dart';
 import 'package:ecommerce_app/core/utils/dialog_utils.dart';
+import 'package:ecommerce_app/core/utils/shared_preferences_utils.dart';
 import 'package:ecommerce_app/core/widgets/custom_elevated_button.dart';
 import 'package:ecommerce_app/core/widgets/validators/app_validators.dart';
 import 'package:ecommerce_app/di/di.dart';
+import 'package:ecommerce_app/features/auth/domain/models/auth_response_entity.dart';
 import 'package:ecommerce_app/features/auth/presentation/screens/sign_in/sign_in_view_model.dart';
 import 'package:ecommerce_app/features/auth/presentation/screens/sign_in/sign_in_view_model_state.dart';
 import 'package:flutter/material.dart';
@@ -31,16 +33,19 @@ class _SignInScreenState extends State<SignInScreen> {
       backgroundColor: AppColors.primary,
       body: BlocListener<SignInViewModel,SignInViewModelState>(
         bloc: signInViewModel,
-        listener: (context,state){
+        listener: (context,state)async{
           if (state.loginState is BaseLoadingState){
              showLoading(context);
           }else if (state.loginState is BaseSuccessState){
             hideDialog(context);
-            showMessage(context,body: "Login Successfully", title: "Success",
-                posButtonTitle: "Ok",
-                posButtonClick:(){
-                Navigator.pushReplacementNamed(context, Routes.mainLayout);
-                });
+            final successState = state.loginState as BaseSuccessState<AuthResponseEntity>;
+            final String? token = successState.data.token;
+            if(token != null && token.isNotEmpty){
+             await SharedPreferencesUtils.saveData(key: "token", value: token);
+             showMessage(context,title: "Success",posButtonTitle: "ok",body: "Successfully Login",);
+             Navigator.pushNamed(context, Routes.mainLayout);
+
+            }
           }
           else if(state.loginState is BaseErrorState){
             hideDialog(context);
@@ -116,7 +121,6 @@ class _SignInScreenState extends State<SignInScreen> {
                         onTap: (){
                           if(loginKey.currentState!.validate()){
                             signInViewModel.login(email.text, password.text);
-                            Navigator.pushReplacementNamed(context, Routes.mainLayout);
                           }
 
                         },

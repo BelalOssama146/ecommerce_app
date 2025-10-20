@@ -2,7 +2,7 @@ import 'package:dart_either/dart_either.dart';
 import 'package:ecommerce_app/features/auth/domain/repo/auth_repo.dart';
 import 'package:injectable/injectable.dart';
 import '../../../../core/utils/app_error.dart';
-import '../entities/auth_response_entity.dart';
+import 'package:ecommerce_app/features/auth/domain/models/auth_response_entity.dart';
 @injectable
 class RegisterUseCase{
   AuthRepo repo;

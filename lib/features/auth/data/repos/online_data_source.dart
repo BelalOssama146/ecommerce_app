@@ -1,6 +1,6 @@
 import 'package:dart_either/dart_either.dart';
+import 'package:ecommerce_app/features/auth/domain/models/auth_response_entity.dart';
 import '../../../../core/utils/app_error.dart';
-import '../../domain/entities/auth_response_entity.dart';
 
 abstract class OnlineDataSource{
   Future<Either<Failure,AuthResponseEntity>> login(String email, String password);

@@ -5,8 +5,8 @@ import 'package:ecommerce_app/features/auth/domain/use_cases/login_use_case.dart
 import 'package:ecommerce_app/features/auth/presentation/screens/sign_in/sign_in_view_model_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:ecommerce_app/features/auth/domain/models/auth_response_entity.dart';
 
-import '../../../domain/entities/auth_response_entity.dart';
 @injectable
  class SignInViewModel extends Cubit<SignInViewModelState>{
   LoginUseCase loginUseCase;
@@ -19,7 +19,7 @@ import '../../../domain/entities/auth_response_entity.dart';
        ifLeft: (failure){
      emit(SignInViewModelState(BaseErrorState(failure.errorMessage)));
    }, ifRight: (body){
-     emit(SignInViewModelState(BaseSuccessState(data: body)));
+     emit(SignInViewModelState(BaseSuccessState(body)));
    });
   }
 }

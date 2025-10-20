@@ -1,7 +1,18 @@
 import 'dart:async';
 import 'package:ecommerce_app/core/resources/app_assets.dart';
+import 'package:ecommerce_app/core/resources/app_colors.dart';
+import 'package:ecommerce_app/core/utils/base_api_state.dart';
+import 'package:ecommerce_app/core/widgets/product_card.dart';
+import 'package:ecommerce_app/di/di.dart';
+import 'package:ecommerce_app/features/main_layout/domain/models/category_entity.dart';
+import 'package:ecommerce_app/features/main_layout/domain/models/product_entity.dart';
+import 'package:ecommerce_app/features/main_layout/ui/tabs/home_tab/home_cubit/home_cubit.dart';
+import 'package:ecommerce_app/features/main_layout/ui/tabs/home_tab/home_cubit/home_cubit_state.dart';
 import 'package:ecommerce_app/features/main_layout/ui/tabs/home_tab/widgets/custom_ads_widget.dart';
+import 'package:ecommerce_app/features/main_layout/ui/tabs/home_tab/widgets/custom_category_widget.dart';
+import 'package:ecommerce_app/features/main_layout/ui/tabs/home_tab/widgets/custom_section_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomeTab extends StatefulWidget {
   const HomeTab({super.key});
@@ -16,10 +27,12 @@ class _HomeTabState extends State<HomeTab> {
     AppAssets.carouselSlider3];
   late Timer _timer;
   int _currentIndex = 0;
-
+  HomeCubit viewModel = getIt();
   @override
   void initState() {
     super.initState();
+    viewModel.loadCategories();
+    viewModel.loadProducts();
     _switchingImagesTimer();
   }
   void _switchingImagesTimer(){
@@ -30,21 +43,97 @@ class _HomeTabState extends State<HomeTab> {
     } );
   }
   @override
-  void dispose() {
+  void dispose(){
     _timer.cancel();
     super.dispose();
   }
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        CustomAdsWidget(
-            adsImages: adsImages,
-            currentIndex: _currentIndex,
-            timer: _timer)
-      ],
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          CustomAdsWidget(
+              adsImages: adsImages,
+              currentIndex: _currentIndex,
+              timer: _timer),
+          CustomSectionBar(sectionName: "Categories", function: (){}),
+          buildCategoriesGridView(),
+          SizedBox(height: 12,),
+          CustomSectionBar(sectionName: "Most Selling", function: (){}),
+          buildProductsListView(),
+          // CustomSectionBar(sectionName: "Brands", function: (){}),
+          // SizedBox(
+          //   height: 270,
+          // child: GridView.builder(
+          //   scrollDirection: Axis.horizontal,
+          //   itemCount: 20,
+          //   itemBuilder: (context,index){
+          //     return const CustomBrandWidget();
+          //   },
+          //   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          //       crossAxisCount: 2)
+          // ))
+        ],
+      ),
     );
   }
-
-
-}
+  Widget buildCategoriesGridView(){
+    return BlocBuilder<HomeCubit,HomeCubitState>(
+      bloc: viewModel,
+      builder: (context,state){
+        if(state.categoriesApi is BaseSuccessState){
+           BaseSuccessState<List<CategoryEntity>> successState =
+           state.categoriesApi as BaseSuccessState<List<CategoryEntity>>;
+           return SizedBox(
+             height: 270,
+             child: GridView.builder(
+               scrollDirection: Axis.horizontal,
+               itemCount: successState.data.length,
+               itemBuilder: (context, index){
+                 return CustomCategoryWidget(
+                   categoryEntity: successState.data[index]
+                 );
+               },
+               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                   crossAxisCount: 2),
+             ),
+           );
+        }else if(state.categoriesApi is BaseErrorState){
+          BaseErrorState errorState = state.categoriesApi as BaseErrorState;
+          return ErrorWidget(errorState.errorMessage);
+        }else{
+          return Center(child: CircularProgressIndicator(color: AppColors.primary,));
+        }
+      },
+    );
+  }
+  Widget buildProductsListView(){
+      return BlocBuilder<HomeCubit,HomeCubitState>(
+        bloc: viewModel,
+        builder: (context,state){
+          if(state.productsApi is BaseSuccessState){
+            BaseSuccessState<List<ProductEntity>> baseSuccessState =
+            state.productsApi as BaseSuccessState<List<ProductEntity>>;
+            return SizedBox(
+              child: SizedBox(
+                height: 360,
+                child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: baseSuccessState.data.length,
+                    itemBuilder:(context , index){
+                      return ProductCard(
+                        productEntity: baseSuccessState.data[index]
+                      );
+                    }),
+              ),
+            );
+          }else if(state.productsApi is BaseErrorState){
+            BaseErrorState errorState = state.productsApi as BaseErrorState;
+            return ErrorWidget(errorState.errorMessage);
+          }else{
+            return Center(child: CircularProgressIndicator(color: AppColors.primary,));
+          }
+        },
+      );
+   }
+  }

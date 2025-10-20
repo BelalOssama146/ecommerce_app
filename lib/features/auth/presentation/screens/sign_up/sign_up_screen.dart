@@ -1,7 +1,6 @@
 import 'package:ecommerce_app/core/resources/routes.dart';
 import 'package:ecommerce_app/core/utils/dialog_utils.dart';
 import 'package:ecommerce_app/di/di.dart';
-import 'package:ecommerce_app/features/auth/presentation/screens/sign_in/sign_in_screen.dart';
 import 'package:ecommerce_app/features/auth/presentation/screens/sign_up/sign_up_view_model.dart';
 import 'package:ecommerce_app/features/auth/presentation/screens/sign_up/sign_up_view_model_state.dart';
 import 'package:flutter/material.dart';
@@ -37,16 +36,17 @@ class _SignUpState extends State<SignUp> {
           }else if(state.registerState is BaseSuccessState){
             hideDialog(context);
             showMessage(context,body: "Register Successfully", title: "Success",
-                posButtonTitle: "Ok",posButtonClick:(){
-                  Navigator.pushReplacementNamed(context, Routes.signIn);
-                });
+                posButtonTitle: "Ok");
+            Navigator.pushReplacementNamed(context, Routes.signIn);
+
           }else if(state.registerState is BaseErrorState){
             hideDialog(context);
             String errorMessage = (state.registerState as BaseErrorState).errorMessage;
             showMessage(context,body: errorMessage ,title: "Error",
                 posButtonTitle: "Ok",posButtonClick:(){
                 Navigator.pushReplacementNamed(context, Routes.signIn);
-                } );
+                } );                Navigator.pushReplacementNamed(context, Routes.signIn);
+
           }
         },
         child: SafeArea(
@@ -142,8 +142,6 @@ class _SignUpState extends State<SignUp> {
                         if(registerKey.currentState!.validate()){
                           signUpViewModel.register();
                       }
-                        Navigator.pushReplacementNamed(context, Routes.signIn);
-
                       },
                     ),
                   ],

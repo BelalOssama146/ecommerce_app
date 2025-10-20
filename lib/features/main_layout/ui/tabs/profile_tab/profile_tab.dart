@@ -1,3 +1,5 @@
+import 'package:ecommerce_app/core/resources/routes.dart';
+import 'package:ecommerce_app/core/utils/shared_preferences_utils.dart';
 import 'package:flutter/material.dart';
 
 class ProfileTab extends StatefulWidget {
@@ -10,8 +12,13 @@ class ProfileTab extends StatefulWidget {
 class _ProfileTabState extends State<ProfileTab> {
   @override
   Widget build(BuildContext context) {
-    return const Placeholder(
-      color: Colors.blue,
+    return Column(
+      children: [
+        Center(child: IconButton(onPressed: (){
+          SharedPreferencesUtils.removeData(key: "token");
+          Navigator.pushNamedAndRemoveUntil(context, Routes.signIn, (route) =>false);
+        }, icon: Icon(Icons.logout_outlined,size: 30,))),
+      ],
     );
   }
 }

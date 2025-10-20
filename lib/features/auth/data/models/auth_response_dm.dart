@@ -1,6 +1,6 @@
 
 import 'package:ecommerce_app/features/auth/data/models/user_dm.dart';
-import 'package:ecommerce_app/features/auth/domain/entities/auth_response_entity.dart';
+import 'package:ecommerce_app/features/auth/domain/models/auth_response_entity.dart';
 
 class AuthResponse extends AuthResponseEntity {
 

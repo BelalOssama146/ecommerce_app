@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:ecommerce_app/core/resources/app_constants.dart';
 import 'package:ecommerce_app/core/utils/app_error.dart';
 import 'package:ecommerce_app/core/utils/dio_utils.dart';
+import 'package:ecommerce_app/core/utils/shared_preferences_utils.dart';
 import 'package:ecommerce_app/features/auth/data/models/auth_response_dm.dart';
 import 'package:injectable/injectable.dart';
 import 'online_data_source.dart';
@@ -23,15 +24,17 @@ class OnlineDataSourceImpl extends OnlineDataSource {
           validateStatus: (status) => true
       ),
       );
-      print("Login API raw response: ${response.data}");
+      //print("Login API raw response: ${response.data}");
       AuthResponse loginResponse = AuthResponse.fromJson(response.data);
+      //todo: Save token :
+      SharedPreferencesUtils.saveData(key: "token", value: loginResponse.token);
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
         return Right(loginResponse);
       } else {
         return Left(Failure(loginResponse.message ?? AppConstants.defaultErrorMessage));
       }
     } catch (e) {
-      print("Login API error: $e");
+     // print("Login API error: $e");
       return Left(Failure(AppConstants.defaultErrorMessage));
     }
   }
@@ -52,7 +55,7 @@ class OnlineDataSourceImpl extends OnlineDataSource {
             validateStatus: (status) => true
         ),
       );
-      print("Register API raw response: ${response.data}");
+    //  print("Register API raw response: ${response.data}");
       AuthResponse registerResponse = AuthResponse.fromJson(response.data);
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
         return Right(registerResponse);
@@ -60,10 +63,8 @@ class OnlineDataSourceImpl extends OnlineDataSource {
         return Left(Failure(registerResponse.message ?? AppConstants.defaultErrorMessage));
       }
     } catch (e) {
-      print("Register API error: $e");
+    //  print("Register API error: $e");
       return Left(Failure(AppConstants.defaultErrorMessage));
-
     }
-
   }
 }

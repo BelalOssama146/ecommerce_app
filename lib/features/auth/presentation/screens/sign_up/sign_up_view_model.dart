@@ -1,7 +1,7 @@
 import 'package:dart_either/dart_either.dart';
 import 'package:ecommerce_app/core/utils/app_error.dart';
 import 'package:ecommerce_app/core/utils/base_api_state.dart';
-import 'package:ecommerce_app/features/auth/domain/entities/auth_response_entity.dart';
+import 'package:ecommerce_app/features/auth/domain/models/auth_response_entity.dart';
 import 'package:ecommerce_app/features/auth/domain/use_cases/register_use_case.dart';
 import 'package:ecommerce_app/features/auth/presentation/screens/sign_up/sign_up_view_model_state.dart';
 import 'package:flutter/cupertino.dart';
@@ -29,7 +29,7 @@ class SignUpViewModel extends Cubit<SignUpViewModelState>{
       response.fold(ifLeft: (failure){
         emit(SignUpViewModelState(BaseErrorState(failure.errorMessage)));
       }, ifRight: (body){
-        emit(SignUpViewModelState(BaseSuccessState(data: body)));
+        emit(SignUpViewModelState(BaseSuccessState(body)));
       });
     }
 }

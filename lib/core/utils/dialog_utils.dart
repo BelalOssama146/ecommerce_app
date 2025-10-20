@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 
 Future<void> showLoading(BuildContext context){
   return showDialog(
-          context: context,
+      context: context,
+          barrierDismissible: false,
           builder: (_) {
             return AlertDialog(
               content: Row(

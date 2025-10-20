@@ -1,5 +1,4 @@
-import 'package:ecommerce_app/features/auth/domain/entities/auth_response_entity.dart';
-
+import 'package:ecommerce_app/features/auth/domain/models/auth_response_entity.dart';
 import '../../../../core/utils/app_error.dart';
 import 'package:dart_either/dart_either.dart';
 

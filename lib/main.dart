@@ -1,3 +1,4 @@
+import 'package:ecommerce_app/core/utils/shared_preferences_utils.dart';
 import 'package:ecommerce_app/features/auth/presentation/screens/sign_in/sign_in_screen.dart';
 import 'package:ecommerce_app/features/auth/presentation/screens/sign_up/sign_up_screen.dart';
 import 'package:ecommerce_app/features/main_layout/ui/main_layout.dart';
@@ -8,12 +9,22 @@ import 'di/di.dart';
 import 'features/splash/splash_screen.dart';
 
 void main() async{
+  WidgetsFlutterBinding.ensureInitialized();
   configureDependencies();
-  runApp(const MyApp());
+  await SharedPreferencesUtils.init();
+  var token =SharedPreferencesUtils.getData(key: "token");
+  String route;
+  if(token == null){
+    route = Routes.splash;
+  }else{
+    route = Routes.mainLayout;
+  }
+  runApp(MyApp(route: route,));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final String route;
+  const MyApp({super.key,required this.route});
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
@@ -29,7 +40,7 @@ class MyApp extends StatelessWidget {
           Routes.signUp : (_) => SignUp(),
           Routes.mainLayout : (_) => MainLayout()
         },
-        initialRoute: Routes.mainLayout,
+        initialRoute: route,
       ),
     );
   }

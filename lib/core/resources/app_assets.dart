@@ -5,7 +5,8 @@ abstract class AppAssets{
   static const String carouselSlider1 = "${imagePath}carousel_slider1.png";
   static const String carouselSlider2 = "${imagePath}carousel_slider2.png";
   static const String carouselSlider3 = "${imagePath}carousel_slider3.png";
-
+  static const String categoryHomeImage = "${imagePath}category_home.png";
+  static const String brandImage = "${imagePath}brand_image.png";
 }
 abstract class IconAssets{
   static const String iconPath = "assets/icons/";
