@@ -1,18 +1,30 @@
 class ProductEntity {
-  final String image;
+  final int? sold;
+  final String id;
+  final List<String>? images;
+  final String? imageCover;
   final String title;
   final String description;
-  final String price;
+  final double price;
   final String priceBeforeDiscount;
-  final String rating;
-
-  const ProductEntity({
-    required this.image,
+  final double totalPriceInCart;
+  final int numberOfItemInCart;
+  final int? ratingsQuantity;
+  final double? ratingsAverage;
+  const ProductEntity(
+     {
+    this.images,
+    required this.ratingsQuantity,
+    required this.ratingsAverage,
+    required this.id,
+    required this.imageCover,
     required this.title,
     required this.description,
     required this.price,
     required this.priceBeforeDiscount,
-    required this.rating,
+    this.sold,
+    this.totalPriceInCart = 0,
+    this.numberOfItemInCart = 0
   });
 
 }

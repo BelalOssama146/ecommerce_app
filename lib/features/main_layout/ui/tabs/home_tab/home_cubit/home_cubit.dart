@@ -4,8 +4,10 @@ import 'package:ecommerce_app/core/utils/app_error.dart';
 import 'package:ecommerce_app/core/utils/base_api_state.dart';
 import 'package:ecommerce_app/features/main_layout/domain/models/category_entity.dart';
 import 'package:ecommerce_app/features/main_layout/domain/models/product_entity.dart';
+import 'package:ecommerce_app/features/main_layout/domain/models/sub_category_entity.dart';
 import 'package:ecommerce_app/features/main_layout/domain/usecases/categories_usecase.dart';
 import 'package:ecommerce_app/features/main_layout/domain/usecases/most_selling_products_usecase.dart';
+import 'package:ecommerce_app/features/main_layout/domain/usecases/sub_category_usecase.dart';
 import 'package:ecommerce_app/features/main_layout/ui/tabs/home_tab/home_cubit/home_cubit_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
@@ -13,7 +15,9 @@ import 'package:injectable/injectable.dart';
 class HomeCubit extends Cubit<HomeCubitState>{
   CategoriesUseCase categoriesUseCase;
   MostSellingProductsUseCase mostSellingProductsUseCase;
-  HomeCubit(this.categoriesUseCase,this.mostSellingProductsUseCase): super(HomeCubitState.initial());
+  SubCategoryUseCase subCategoryUseCase;
+  HomeCubit(this.categoriesUseCase,this.mostSellingProductsUseCase,this.subCategoryUseCase):
+        super(HomeCubitState.initial());
 
   void loadCategories()async{
     emit(state.copyWith(categoriesApi: BaseLoadingState()));
@@ -23,7 +27,9 @@ class HomeCubit extends Cubit<HomeCubitState>{
            return emit(state.copyWith(categoriesApi: BaseErrorState(failure.errorMessage)));
          },
          ifRight: (categories){
-           return emit(state.copyWith(categoriesApi: BaseSuccessState<List<CategoryEntity>>(categories)));
+           return emit(state.copyWith(categoriesApi: BaseSuccessState<List<CategoryEntity>>(categories),
+             selectedCategory: categories[0]
+           ));
          });
      }
   void loadProducts()async{
@@ -38,6 +44,22 @@ class HomeCubit extends Cubit<HomeCubitState>{
         }
     );
   }
+  void loadSubCategories(String categoryId) async {
+    emit(state.copyWith(subCategoriesApi: BaseLoadingState()));
+    Either<Failure, List<SubCategoryEntity>> either = await subCategoryUseCase.execute(categoryId);
+    either.fold(ifLeft: (failure){
+      return emit(state.copyWith(subCategoriesApi: BaseErrorState(failure.errorMessage)));
+    },
+      ifRight: (subCategories){
+    return emit(state.copyWith(subCategoriesApi: BaseSuccessState<List<SubCategoryEntity>>(subCategories)));
+    });
+  }
+
+  void setSelectedCategory(CategoryEntity category) {
+    emit(state.copyWith(selectedCategory: category));
+    loadSubCategories(category.id!);
+  }
+
   }
 
 

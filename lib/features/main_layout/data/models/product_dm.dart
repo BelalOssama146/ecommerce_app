@@ -1,4 +1,4 @@
-import 'package:ecommerce_app/features/main_layout/data/models/sub_category.dart';
+import 'package:ecommerce_app/features/main_layout/data/models/sub_category_dm.dart';
 class ProductDM {
   ProductDM({
     this.sold,
@@ -24,7 +24,7 @@ class ProductDM {
       sold: (json['sold'] as num?)?.toInt() ?? 0,
       images: (json['images'] as List?)?.map((e) => e.toString()).toList() ?? [],
       subcategory: (json['subcategory'] as List?)
-          ?.map((v) => Subcategory.fromJson(v))
+          ?.map((v) => SubCategoryDM.fromJson(v))
           .toList() ??
           [],
       ratingsQuantity: (json['ratingsQuantity'] as num?)?.toInt() ?? 0,
@@ -49,7 +49,7 @@ class ProductDM {
 
   int? sold;
   List<String>? images;
-  List<Subcategory>? subcategory;
+  List<SubCategoryDM>? subcategory;
   int? ratingsQuantity;
   String? id;
   String? title;

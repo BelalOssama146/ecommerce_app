@@ -1,12 +1,12 @@
 
+import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+@injectable
 class SharedPreferencesUtils{
   static late SharedPreferences sharedPreferences;
   static init()async{
     sharedPreferences = await SharedPreferences.getInstance();
   }
-
   static Future<bool> saveData({required String key, required dynamic value}){
       if(value is int){
         return sharedPreferences.setInt(key,value);
@@ -18,8 +18,9 @@ class SharedPreferencesUtils{
         return sharedPreferences.setBool(key,value);
       }
   }
-  static Object? getData({required String key}){
-    return sharedPreferences.get(key);
+  static String? getData({required String key}){
+    final value = sharedPreferences.get(key);
+    return value.toString();
   }
   static Future<bool> removeData({required String key}){
     return sharedPreferences.remove(key);

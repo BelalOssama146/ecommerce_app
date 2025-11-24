@@ -1,4 +1,4 @@
-import 'package:ecommerce_app/core/resources/routes.dart';
+import 'package:ecommerce_app/core/routes_manager/routes.dart';
 import 'package:ecommerce_app/core/utils/dialog_utils.dart';
 import 'package:ecommerce_app/di/di.dart';
 import 'package:ecommerce_app/features/auth/presentation/screens/sign_up/sign_up_view_model.dart';
@@ -13,14 +13,14 @@ import '../../../../../core/widgets/custom_elevated_button.dart';
 import '../../../../../core/widgets/validators/app_validators.dart';
 
 
-class SignUp extends StatefulWidget {
-  const SignUp({super.key});
+class SignUpScreen extends StatefulWidget {
+  const SignUpScreen({super.key});
 
   @override
-  State<SignUp> createState() => _SignUpState();
+  State<SignUpScreen> createState() => _SignUpScreenState();
 }
 
-class _SignUpState extends State<SignUp> {
+class _SignUpScreenState extends State<SignUpScreen> {
   GlobalKey<FormState> registerKey = GlobalKey();
   bool hidden = true;
   SignUpViewModel signUpViewModel = getIt<SignUpViewModel>();

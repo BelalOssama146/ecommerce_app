@@ -8,5 +8,4 @@ class CategoryEntity {
     required this.name,
     required this.id
   });
-
 }

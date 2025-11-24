@@ -1,4 +1,4 @@
-import 'package:ecommerce_app/core/resources/routes.dart';
+import 'package:ecommerce_app/core/routes_manager/routes.dart';
 import 'package:ecommerce_app/core/utils/shared_preferences_utils.dart';
 import 'package:flutter/material.dart';
 

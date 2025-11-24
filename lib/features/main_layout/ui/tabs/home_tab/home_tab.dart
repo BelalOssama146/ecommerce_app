@@ -2,8 +2,9 @@ import 'dart:async';
 import 'package:ecommerce_app/core/resources/app_assets.dart';
 import 'package:ecommerce_app/core/resources/app_colors.dart';
 import 'package:ecommerce_app/core/utils/base_api_state.dart';
-import 'package:ecommerce_app/core/widgets/product_card.dart';
-import 'package:ecommerce_app/di/di.dart';
+import 'package:ecommerce_app/core/utils/dialog_utils.dart';
+import 'package:ecommerce_app/features/products_screen/widget/product_card.dart';
+import 'package:ecommerce_app/features/cart/ui/screen/cart_cubit/cart_cubit.dart';
 import 'package:ecommerce_app/features/main_layout/domain/models/category_entity.dart';
 import 'package:ecommerce_app/features/main_layout/domain/models/product_entity.dart';
 import 'package:ecommerce_app/features/main_layout/ui/tabs/home_tab/home_cubit/home_cubit.dart';
@@ -27,12 +28,11 @@ class _HomeTabState extends State<HomeTab> {
     AppAssets.carouselSlider3];
   late Timer _timer;
   int _currentIndex = 0;
-  HomeCubit viewModel = getIt();
+  late HomeCubit viewModel = BlocProvider.of(context);
+
   @override
   void initState() {
     super.initState();
-    viewModel.loadCategories();
-    viewModel.loadProducts();
     _switchingImagesTimer();
   }
   void _switchingImagesTimer(){
@@ -49,31 +49,40 @@ class _HomeTabState extends State<HomeTab> {
   }
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          CustomAdsWidget(
-              adsImages: adsImages,
-              currentIndex: _currentIndex,
-              timer: _timer),
-          CustomSectionBar(sectionName: "Categories", function: (){}),
-          buildCategoriesGridView(),
-          SizedBox(height: 12,),
-          CustomSectionBar(sectionName: "Most Selling", function: (){}),
-          buildProductsListView(),
-          // CustomSectionBar(sectionName: "Brands", function: (){}),
-          // SizedBox(
-          //   height: 270,
-          // child: GridView.builder(
-          //   scrollDirection: Axis.horizontal,
-          //   itemCount: 20,
-          //   itemBuilder: (context,index){
-          //     return const CustomBrandWidget();
-          //   },
-          //   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          //       crossAxisCount: 2)
-          // ))
-        ],
+    return BlocListener<CartCubit,BaseApiState>(
+      listener: (context,state){
+        if(state is BaseLoadingState){
+          showLoading(context);
+        }else{
+          hideDialog(context);
+        }
+      },
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            CustomAdsWidget(
+                adsImages: adsImages,
+                currentIndex: _currentIndex,
+                timer: _timer),
+            CustomSectionBar(sectionName: "Categories", function: (){}),
+            buildCategoriesGridView(),
+            SizedBox(height: 12,),
+            CustomSectionBar(sectionName: "Most Selling", function: (){}),
+            buildProductsListView(),
+            // CustomSectionBar(sectionName: "Brands", function: (){}),
+            // SizedBox(
+            //   height: 270,
+            // child: GridView.builder(
+            //   scrollDirection: Axis.horizontal,
+            //   itemCount: 20,
+            //   itemBuilder: (context,index){
+            //     return const CustomBrandWidget();
+            //   },
+            //   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            //       crossAxisCount: 2)
+            // ))
+          ],
+        ),
       ),
     );
   }
@@ -122,7 +131,7 @@ class _HomeTabState extends State<HomeTab> {
                     itemCount: baseSuccessState.data.length,
                     itemBuilder:(context , index){
                       return ProductCard(
-                        productEntity: baseSuccessState.data[index]
+                          productEntity: baseSuccessState.data[index]
                       );
                     }),
               ),

@@ -1,4 +1,4 @@
-class CategoryDM {
+class CategoryDM{
   CategoryDM({
     this.id,
     this.name,

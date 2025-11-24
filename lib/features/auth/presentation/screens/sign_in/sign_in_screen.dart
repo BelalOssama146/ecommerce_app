@@ -1,7 +1,7 @@
 import 'package:ecommerce_app/core/resources/app_assets.dart';
 import 'package:ecommerce_app/core/resources/app_colors.dart';
 import 'package:ecommerce_app/core/resources/app_style.dart';
-import 'package:ecommerce_app/core/resources/routes.dart';
+import 'package:ecommerce_app/core/routes_manager/routes.dart';
 import 'package:ecommerce_app/core/utils/base_api_state.dart';
 import 'package:ecommerce_app/core/utils/dialog_utils.dart';
 import 'package:ecommerce_app/core/utils/shared_preferences_utils.dart';

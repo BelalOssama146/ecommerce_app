@@ -5,12 +5,15 @@ import 'package:injectable/injectable.dart';
 class ProductMapper{
   ProductEntity toProduct(ProductDM productDm){
     return ProductEntity(
-        image: productDm.imageCover??"",
+        id:productDm.id! ,
+        imageCover: productDm.imageCover??"",
         title: productDm.title??"",
         description: productDm.description??"",
-        price: productDm.price.toString(),
+        price: productDm.price?.toDouble()??0.0,
         priceBeforeDiscount: "0", //todo : get this from backend side,
-        rating: productDm.ratingsAverage.toString()
+        ratingsAverage: productDm.ratingsAverage,
+        ratingsQuantity: productDm.ratingsQuantity,
+        images: productDm.images,
     );
   }
   List<ProductEntity> toProducts (List<ProductDM> productsDm){

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-
+bool isDialogShown = false;
 Future<void> showLoading(BuildContext context){
+  isDialogShown = true;
   return showDialog(
       context: context,
           barrierDismissible: false,
@@ -18,6 +19,10 @@ Future<void> showLoading(BuildContext context){
   );
 }
 void hideDialog(BuildContext context){
+  if(isDialogShown == false){
+    return;
+  }
+  isDialogShown = false;
   Navigator.pop(context);
 }
 Future<void> showMessage(BuildContext context,
@@ -30,6 +35,7 @@ Future<void> showMessage(BuildContext context,
   Function? negButtonClick,
   bool isDismissible = true
 }){
+  isDialogShown = true;
   return showDialog(
       context: context,
       builder: (dialogContext){
